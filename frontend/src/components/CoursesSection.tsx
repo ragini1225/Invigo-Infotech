@@ -2,13 +2,13 @@ import React, { useRef } from 'react';
 import { Star, ChevronLeft, ChevronRight, Users, Clock, Award } from 'lucide-react';
 
 const CoursesSection = () => {
+  const scrollRef = useRef<HTMLDivElement>(null);
   const placementScrollRef = useRef<HTMLDivElement>(null);
-  const certificationScrollRef = useRef<HTMLDivElement>(null);
 
-  const scroll = (ref: React.RefObject<HTMLDivElement>, direction: 'left' | 'right') => {
-    if (ref.current) {
+  const scroll = (direction: 'left' | 'right') => {
+    if (scrollRef.current) {
       const scrollAmount = 320;
-      ref.current.scrollBy({
+      scrollRef.current.scrollBy({
         left: direction === 'left' ? -scrollAmount : scrollAmount,
         behavior: 'smooth'
       });
@@ -122,13 +122,13 @@ const CoursesSection = () => {
             </div>
             <div className="flex space-x-2">
               <button
-                onClick={() => scroll(placementScrollRef, 'left')}
+                onClick={() => scroll( 'left')}
                 className="p-2 rounded-full bg-white shadow-lg hover:shadow-xl transition-all duration-200 border border-gray-200 hover:border-blue-300"
               >
                 <ChevronLeft className="h-5 w-5 text-gray-600" />
               </button>
               <button
-                onClick={() => scroll(placementScrollRef, 'right')}
+                
                 className="p-2 rounded-full bg-white shadow-lg hover:shadow-xl transition-all duration-200 border border-gray-200 hover:border-blue-300"
               >
                 <ChevronRight className="h-5 w-5 text-gray-600" />
@@ -137,7 +137,7 @@ const CoursesSection = () => {
           </div>
 
           <div 
-            ref={placementScrollRef}
+            ref={scrollRef}
             className="flex space-x-6 overflow-x-auto scrollbar-hide pb-4"
             style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
           >
@@ -203,13 +203,13 @@ const CoursesSection = () => {
             </div>
             <div className="flex space-x-2">
               <button
-                onClick={() => scroll(certificationScrollRef, 'left')}
+                onClick={() => scroll('left')}
                 className="p-2 rounded-full bg-white shadow-lg hover:shadow-xl transition-all duration-200 border border-gray-200 hover:border-orange-300"
               >
                 <ChevronLeft className="h-5 w-5 text-gray-600" />
               </button>
               <button
-                onClick={() => scroll(certificationScrollRef, 'right')}
+               onClick={() => scroll('right')}
                 className="p-2 rounded-full bg-white shadow-lg hover:shadow-xl transition-all duration-200 border border-gray-200 hover:border-orange-300"
               >
                 <ChevronRight className="h-5 w-5 text-gray-600" />
@@ -218,7 +218,7 @@ const CoursesSection = () => {
           </div>
 
           <div 
-            ref={certificationScrollRef}
+           ref={scrollRef}
             className="flex space-x-6 overflow-x-auto scrollbar-hide pb-4"
             style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
           >
